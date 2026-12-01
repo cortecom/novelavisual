@@ -701,6 +701,7 @@ function hideAllHotspots() {
     Array.from(hotspotsAbiertos).forEach(hideHotspot);
 	quitarTodasLasImagenes();
 	limpiarCombosObjeto();
+	hideInventoryBar();
 }
 
 /* ===== Imágenes sobre la grilla de hotspots (5x5) ===== */
@@ -1704,14 +1705,16 @@ monogatari.script({
 
 	'Escena1_Tomar': [
 		'show scene museo_sala_precolombina_vitrina_abierta with fadeIn',
+		() => removeItem('llave_antigua'),
 		() => UsarObjeto('vitrina','panuelo','jump Escena1_Piedra'),
 		'narrator Necesitas la piedra de Ngenechén. La vitrina está abierta.'
 	],	
 
 	'Escena1_Piedra': [
 		'show scene museo_sala_precolombina_sin_piedra with fadeIn',
-		() => hideAllHotspots(),
+		() => removeItem('panuelo'),
 		() => addItem('piedra_ngenechen'),
+		() => hideAllHotspots(),
         //() => updateInventoryIcons(),
         //() => stopIconFollow(),
 		'narrator Toma la piedra de Ngenechén.',
@@ -2047,9 +2050,9 @@ monogatari.script({
 	// varios monogatari.run() sueltos, que se disparaban todos de corrido sin esperar).
 	'Escena4_Traduccion': [
 		'show scene laboratorio_escaneo with fadeIn',
-		() => hideAllHotspots(),
 		() => addItem('piedra_ngenechen'),
 		() => addItem('escritura_antigua'),
+		() => hideAllHotspots(),
 		'narrator Los monitores del supercomputador muestran la nube de puntos tridimensional de la piedra.',
 		'narrator El láser azul recorre los surcos, digitalizando cada micra de la superficie volcánica.',
 		'lucia (Ajustando sus auriculares tras el procesamiento digital de la voz) Esto... es mapudungún antiguo. Muy antiguo. La gramática es aglutinante como el mapudungún clásico, pero la estructura sintáctica... es griega arcaica.',
@@ -2243,10 +2246,10 @@ monogatari.script({
 
 	'Escena9_Coordenadas': [		
 		'show scene altar',
-		() => hideAllHotspots(),
 		'[INVENTARIO USADO]: Bisturí Térmico de Campo.',
 		'[EFECTO]: Abre el estuche intacto, permitiendo extraer el manuscrito sin que la fibra vegetal se desintegre.',
 		() => addItem('coordenadas_antiguas'),
+		() => hideAllHotspots(),
  		'play sound wind-echo',
     	'isidora Este pergamino... son coordenadas. Tres ubicaciones marcadas con runas.',
 		'isidora Si logro descifrarlas, sabré hacia dónde viajar después de esto.',
@@ -5011,10 +5014,10 @@ monogatari.script({
 
 	'Escena46_antorcha': [
 		'show scene bg_pedestal_luz',
-		() => showInventoryBar(),
 		() => hideAllHotspots(),
+		() => showInventoryBar(),
 		() => removeItem('palo_antorcha'),
-		 () => addItem('antorcha_encendida'),
+		() => addItem('antorcha_encendida'),
 		'narrator La antorcha se prende lentamente.',
 		'narrator El objeto del centro parece reaccionar ante la antorcha encencida.',
 		() => VerObjeto('mapa1'),
@@ -5181,7 +5184,7 @@ monogatari.script({
 		'narrator El artefacto emite un pulso que golpea suavemente tu pecho.',
 		() => addItem('coordenadas_antartida'),
 		'narrator Las coordenadas de la Antártida han sido añadidas al inventario.',
-
+		() => hideInventoryBar(),
 		() => monogatari.setting('AllowRollback', false),
 		{
 			'Choice': {
